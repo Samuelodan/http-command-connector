@@ -26,9 +26,9 @@ module Foobara
               if mutator.is_a?(::Hash) && mutator.key?(:set)
                 if mutator.size > 1
                   # TODO: add test for this
-                  # :nocov:
+                  # simplecov:disable
                   resulting_mutators << mutator.except(:set)
-                  # :nocov:
+                  # simplecov:enable
                 end
 
                 mutator[:set].each_pair do |input_name, proc|
@@ -36,9 +36,9 @@ module Foobara
                 end
               else
                 # TODO: add a test for this
-                # :nocov:
+                # simplecov:disable
                 resulting_mutators << mutator
-                # :nocov:
+                # simplecov:enable
               end
             end
 

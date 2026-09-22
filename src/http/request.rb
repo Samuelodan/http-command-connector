@@ -80,7 +80,7 @@ module Foobara
             {}
           else
             # TODO: override this in rack connector to use better rack utils
-            CGI.parse(query_string).transform_values!(&:first)
+            URI.decode_www_form(query_string || "").to_h
           end
         end
 

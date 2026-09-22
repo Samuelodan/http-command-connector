@@ -1,5 +1,3 @@
-require "pathname"
-
 require_relative "presenter/command"
 require_relative "presenter/entity"
 require_relative "presenter/error"
@@ -44,9 +42,9 @@ module Foobara
                 when ErrorCollection
                   Presenter::RequestFailed
                 else
-                  # :nocov:
+                  # simplecov:disable
                   raise "No presenter found for #{manifest.path}"
-                  # :nocov:
+                  # simplecov:enable
                 end.new(manifest)
               end
 
@@ -142,9 +140,9 @@ module Foobara
                         when ::Symbol, ::Time
                           data.to_s
                         else
-                          # :nocov:
+                          # simplecov:disable
                           raise "Not sure how to render #{data.class}"
-                          # :nocov:
+                          # simplecov:enable
                         end
               end
 
@@ -190,16 +188,16 @@ module Foobara
               if manifest.respond_to?(method_name)
                 manifest.send(method_name, *, &)
               else
-                # :nocov:
+                # simplecov:disable
                 super
-                # :nocov:
+                # simplecov:enable
               end
             end
 
             def respond_to_missing?(method_name, include_private = false)
-              # :nocov:
+              # simplecov:disable
               manifest.respond_to?(method_name, include_private)
-              # :nocov:
+              # simplecov:enable
             end
           end
         end

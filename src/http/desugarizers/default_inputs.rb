@@ -26,17 +26,17 @@ module Foobara
               if mutator.is_a?(::Hash) && mutator.key?(:default)
                 if mutator.size > 1
                   # TODO: add test for this
-                  # :nocov:
+                  # simplecov:disable
                   resulting_mutators << mutator.except(:default)
-                  # :nocov:
+                  # simplecov:enable
                 end
 
                 resulting_mutators << Http::DefaultInputsRequestMutator.for(mutator[:default])
               else
                 # TODO: add a test for this
-                # :nocov:
+                # simplecov:disable
                 resulting_mutators << mutator
-                # :nocov:
+                # simplecov:enable
               end
             end
 

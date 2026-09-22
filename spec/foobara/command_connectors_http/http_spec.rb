@@ -515,7 +515,7 @@ RSpec.describe Foobara::CommandConnectors::Http do
             expect(response.headers).to be_a(Hash)
             expect(
               JSON.parse(response.body).find { |e| e["key"] == "runtime.not_allowed" }["message"]
-            ).to match(/base == 1900/)
+            ).to include('base == 1900')
           end
         end
       end
@@ -629,7 +629,7 @@ RSpec.describe Foobara::CommandConnectors::Http do
           errors = JSON.parse(response.body)
 
           expect(errors.size).to eq(1)
-          expect(errors.map { |e| e["key"] }).to include("runtime.user_not_found")
+          expect(errors.map { |e| e["key"] }).to include("data.user.not_found")
         end
       end
 
@@ -1088,7 +1088,7 @@ RSpec.describe Foobara::CommandConnectors::Http do
 
       it "gives some help" do
         expect(response.status).to be(200)
-        expect(response.body).to match(/>Commands</)
+        expect(response.body).to include('>Commands<')
       end
 
       context "when asking for help with a specific element" do
@@ -1096,7 +1096,7 @@ RSpec.describe Foobara::CommandConnectors::Http do
 
         it "gives some help" do
           expect(response.status).to be(200)
-          expect(response.body).to match(/ComputeExponent/)
+          expect(response.body).to include('ComputeExponent')
         end
       end
 
@@ -1119,7 +1119,7 @@ RSpec.describe Foobara::CommandConnectors::Http do
 
         it "gives some help" do
           expect(response.status).to be(200)
-          expect(response.body).to match(/whatever/)
+          expect(response.body).to include('whatever')
         end
 
         context "when command" do
@@ -1127,7 +1127,7 @@ RSpec.describe Foobara::CommandConnectors::Http do
 
           it "gives some help" do
             expect(response.status).to be(200)
-            expect(response.body).to match(/NewCommand/)
+            expect(response.body).to include('NewCommand')
           end
         end
       end
@@ -1137,7 +1137,7 @@ RSpec.describe Foobara::CommandConnectors::Http do
 
         it "is not success" do
           expect(response.status).to be(404)
-          expect(response.body).to match(/Not found/)
+          expect(response.body).to include('Not found')
         end
       end
 
@@ -1146,7 +1146,7 @@ RSpec.describe Foobara::CommandConnectors::Http do
 
         it "gives some help" do
           expect(response.status).to be(200)
-          expect(response.body).to match(/SomeOrg::SomeDomain/)
+          expect(response.body).to include('SomeOrg::SomeDomain')
         end
       end
 
@@ -1155,7 +1155,7 @@ RSpec.describe Foobara::CommandConnectors::Http do
 
         it "gives some help" do
           expect(response.status).to be(200)
-          expect(response.body).to match(/SomeOrg/)
+          expect(response.body).to include('SomeOrg')
         end
       end
 
@@ -1188,7 +1188,7 @@ RSpec.describe Foobara::CommandConnectors::Http do
 
         it "gives some help" do
           expect(response.status).to be(200)
-          expect(response.body).to match(/SomeOrg::SomeDomain::User/)
+          expect(response.body).to include('SomeOrg::SomeDomain::User')
         end
       end
 
@@ -1220,7 +1220,7 @@ RSpec.describe Foobara::CommandConnectors::Http do
 
         it "gives some help" do
           expect(response.status).to be(200)
-          expect(response.body).to match(/SomeOrg::SomeDomain::User/)
+          expect(response.body).to include('SomeOrg::SomeDomain::User')
         end
       end
 
@@ -1229,7 +1229,7 @@ RSpec.describe Foobara::CommandConnectors::Http do
 
         it "gives some help" do
           expect(response.status).to be(200)
-          expect(response.body).to match(/SomeInputError/)
+          expect(response.body).to include('SomeInputError')
         end
       end
 
@@ -1238,7 +1238,7 @@ RSpec.describe Foobara::CommandConnectors::Http do
 
         it "gives some help" do
           expect(response.status).to be(200)
-          expect(response.body).to match(/integer::Casters::string/)
+          expect(response.body).to include('integer::Casters::string')
         end
       end
 
@@ -1247,7 +1247,7 @@ RSpec.describe Foobara::CommandConnectors::Http do
 
         it "gives some help" do
           expect(response.status).to be(200)
-          expect(response.body).to match(/string::SupportedTransformers::Downcase/)
+          expect(response.body).to include('string::SupportedTransformers::Downcase')
         end
       end
     end

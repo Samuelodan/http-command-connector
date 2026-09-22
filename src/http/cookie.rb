@@ -10,9 +10,9 @@ module Foobara
           invalid_options = opts.keys - ALLOWED_OPTIONS
 
           unless invalid_options.empty?
-            # :nocov:
+            # simplecov:disable
             raise ArgumentError, "Invalid options #{invalid_options.inspect} expected only #{ALLOWED_OPTIONS.inspect}"
-            # :nocov:
+            # simplecov:enable
           end
 
           self.name = name
